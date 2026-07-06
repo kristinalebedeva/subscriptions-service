@@ -1,0 +1,129 @@
+openapi: 3.0.3
+info:
+  title: Subscriptions API
+  version: 1.0.0
+paths:
+  /health:
+    get:
+      summary: Health check
+      responses:
+        '200':
+          description: OK
+  /api/v1/subscriptions:
+    get:
+      summary: Get subscriptions list
+      responses:
+        '200':
+          description: OK
+    post:
+      summary: Create subscription
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CreateSubscription'
+            example:
+              service_name: Yandex Plus
+              price: 400
+              user_id: 60601fee-2bf1-4721-ae6f-7636e79a0cba
+              start_date: 07-2025
+      responses:
+        '201':
+          description: Created
+  /api/v1/subscriptions/{id}:
+    get:
+      summary: Get subscription by id
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+      responses:
+        '200':
+          description: OK
+    put:
+      summary: Update subscription
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CreateSubscription'
+      responses:
+        '200':
+          description: OK
+    delete:
+      summary: Delete subscription
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+      responses:
+        '204':
+          description: Deleted
+  /api/v1/subscriptions-total:
+    get:
+      summary: Calculate total subscriptions price for period
+      parameters:
+        - name: from
+          in: query
+          required: true
+          schema:
+            type: string
+            example: 01-2025
+        - name: to
+          in: query
+          required: true
+          schema:
+            type: string
+            example: 12-2025
+        - name: user_id
+          in: query
+          required: false
+          schema:
+            type: string
+            format: uuid
+        - name: service_name
+          in: query
+          required: false
+          schema:
+            type: string
+      responses:
+        '200':
+          description: OK
+components:
+  schemas:
+    CreateSubscription:
+      type: object
+      required:
+        - service_name
+        - price
+        - user_id
+        - start_date
+      properties:
+        service_name:
+          type: string
+        price:
+          type: integer
+        user_id:
+          type: string
+          format: uuid
+        start_date:
+          type: string
+          example: 07-2025
+        end_date:
+          type: string
+          example: 12-2025
